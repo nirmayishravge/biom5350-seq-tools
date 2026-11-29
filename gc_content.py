@@ -39,13 +39,21 @@ def at_content(seq):
         return 0.0
     return sum(b in "AT" for b in counted) / len(counted)
 
+
 def main():
     if len(sys.argv) != 2:
         print(__doc__)
         sys.exit(1)
+    total_gc = 0 
+    count = 0 
     for name, seq in read_fasta(sys.argv[1]):
-        print(f"{name}\tLength = {len(seq)}\tGC = {100 * gc_content(seq):1f}%\tAT = {100 * at_content(seq):.1f}%")
-
+        gc = 100 * gc_content(seq)
+        total_gc += gc 
+        count += 1 
+        print(f"{name}\tLength = {len(seq)}\tGC = {gc:.1f}%\tAT = {100 * at_content(seq):.1f}%")
+    if count > 0: 
+        mean_gc = total_gc / count 
+        print(f"Mean GC% = {mean_gc:.1f}%")
 
 if __name__ == "__main__":
     main()
